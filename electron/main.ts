@@ -49,7 +49,8 @@ function ownWindow(senderId: number) {
 }
 
 if (!app.requestSingleInstanceLock()) {
-  app.quit();
+  console.error("Palm is already open.");
+  app.exit(0);
 } else {
   app.on("second-instance", () => {
     const win = windowRef;
