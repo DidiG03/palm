@@ -1,8 +1,8 @@
 # Palm
 
-Palm turns a hand pose into a Mac action. Hold your hand in front of the camera, and the computer can change the volume, mute, play or pause, skip a track, open Mission Control, or save a screenshot.
+Palm is a Mac app that turns a hand pose into a Mac action. Open the app, hold your hand in front of the camera, and the Mac can change the volume, mute, play or pause, skip a track, open Mission Control, or save a screenshot.
 
-The camera picture stays in the browser. After you hold a pose with Live on, Palm sends only the action name.
+The camera picture stays on your Mac. Palm does not upload it.
 
 ## Poses
 
@@ -21,38 +21,37 @@ Each pose can be pointed at a different action, including Show desktop, Lock scr
 
 Live starts off, so opening Palm does not change the Mac until you turn it on.
 
-## Run it on your Mac
+## Open Palm on your Mac
 
 ```bash
 npm install
-npm run dev
+npm start
 ```
 
-Open [http://127.0.0.1:3847](http://127.0.0.1:3847). Turn Live on, allow the camera, and hold a pose until the ring closes.
+`npm start` builds Palm and opens its window. Turn Live on, allow the camera, and hold a pose until the ring closes.
 
-Volume and mute work as soon as the app is running on the Mac. The first time you play music, open Mission Control, show the desktop, take a screenshot, or lock the screen, macOS may ask you to allow `node` or the terminal:
+For day-to-day development, `npm run dev` opens the same window and reloads the interface as you edit.
+
+Volume and mute work as soon as Palm is running on the Mac. The first time you play music, open Mission Control, show the desktop, take a screenshot, or lock the screen, macOS asks for permission:
 
 - **Accessibility** for Mission Control, show desktop, and lock screen
 - **Automation** for Music or Spotify
+- **Camera** for the hand view
 - **Screen Recording** for screenshots
 
-Pick Music or Spotify in the side panel. That choice is remembered in this browser.
+If you launched Palm with `npm start`, macOS may list it as Electron until you install the app. Pick Music or Spotify in the side panel. That choice is remembered on this Mac.
 
-On a computer that is not a Mac, Palm still recognizes poses. The action log marks those as Preview: it shows what would happen, and the Mac is left alone.
+On a computer that is not a Mac, Palm still opens and recognizes poses. The action log marks those as Preview: it shows what would happen, and the Mac is left alone.
 
-## Pair a Mac from another browser
+## Install a Palm icon in Applications
 
-If Palm is open somewhere else and the Mac should still respond, start the bridge on the Mac and leave that window open:
+On your Mac:
 
 ```bash
-npm run bridge
+npm run pack
 ```
 
-The bridge listens only on `127.0.0.1`. In Palm, choose **Look for the bridge** and enter the pairing code. A page from another site cannot run an action without that code.
-
-## Privacy
-
-Hand tracking runs in the browser with MediaPipe. Frames are not uploaded. With Live on, a request contains the action id, such as `volume_up`, and whether playback should use Music or Spotify.
+The installer is written to `release/`. The first time you open it, Control-click Palm and choose Open, because the build is not signed with an Apple developer account.
 
 ## Tests
 

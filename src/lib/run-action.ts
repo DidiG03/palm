@@ -16,13 +16,13 @@ export function explainFailure(stderr: string): string {
     text.includes("assistive") ||
     text.includes("-25211")
   ) {
-    return "macOS blocked this. Allow node, or the terminal running Palm, under System Settings → Privacy & Security → Accessibility.";
+    return "macOS blocked this. Allow Palm under System Settings → Privacy & Security → Accessibility.";
   }
   if (text.includes("screen") && (text.includes("record") || text.includes("could not create image"))) {
-    return "macOS blocked the screenshot. Allow screen recording for the terminal running Palm.";
+    return "macOS blocked the screenshot. Allow screen recording for Palm.";
   }
   if (text.includes("not authorized") || text.includes("-1743") || text.includes("appleevent")) {
-    return "macOS blocked controlling that app. Approve the automation prompt, or allow node under Privacy & Security → Automation.";
+    return "macOS blocked controlling that app. Approve the automation prompt, or allow Palm under Privacy & Security → Automation.";
   }
   if (
     text.includes("-600") ||

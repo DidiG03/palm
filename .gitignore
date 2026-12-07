@@ -17,6 +17,11 @@
 /.next/
 /out/
 
+# desktop app
+/dist
+/dist-electron
+/release
+
 # production
 /build
 

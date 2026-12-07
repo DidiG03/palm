@@ -1,0 +1,18 @@
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+
+import { Studio } from "@/components/studio";
+
+import "@fontsource/fraunces/500.css";
+import "@fontsource/outfit/400.css";
+import "@fontsource/outfit/500.css";
+import "@/app/globals.css";
+
+const root = document.getElementById("root");
+if (root) {
+  createRoot(root).render(
+    <StrictMode>
+      <Studio />
+    </StrictMode>,
+  );
+}

@@ -54,7 +54,7 @@ const TIPS = new Set([4, 8, 12, 16, 20]);
 function cameraMessage(error: unknown): string {
   const name = error instanceof DOMException ? error.name : "";
   if (name === "NotAllowedError" || name === "SecurityError") {
-    return "The browser blocked the camera. Allow it for this site in the address bar, then try again.";
+    return "Palm couldn't use the camera. Allow the camera for Palm in System Settings, then try again.";
   }
   if (name === "NotFoundError" || name === "OverconstrainedError") {
     return "No camera is connected to this computer.";

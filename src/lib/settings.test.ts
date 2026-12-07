@@ -18,13 +18,11 @@ test("stored settings drop anything that is not a known choice", () => {
     live: true,
     sound: false,
     media: "itunes",
-    bridgeCode: "ab cd!",
     bindings: { thumbs_up: "lock_screen", fist: "shutdown", extra: "volume_up" },
   });
   assert.equal(settings.live, true);
   assert.equal(settings.sound, false);
   assert.equal(settings.media, "music");
-  assert.equal(settings.bridgeCode, "ABCD");
   assert.equal(settings.bindings.thumbs_up, "lock_screen");
   assert.equal(settings.bindings.fist, "mute_toggle");
 });

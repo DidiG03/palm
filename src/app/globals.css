@@ -49,6 +49,8 @@
 }
 
 :root {
+  --font-outfit: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-fraunces: "Fraunces", ui-serif, Georgia, serif;
   --background: oklch(0.18 0.014 70);
   --foreground: oklch(0.96 0.018 90);
   --card: oklch(0.23 0.016 68);
@@ -128,6 +130,21 @@
     @apply font-sans;
     color-scheme: dark;
   }
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-drag {
+  -webkit-app-region: drag;
 }
 
 body {
