@@ -6,6 +6,13 @@ import { createLimiter } from "../src/lib/rate-limit";
 import { runAction } from "../src/lib/run-action";
 import { serveStatic } from "./static";
 
+// This environment has no desktop bus and a blocklisted GPU. Chromium reports both
+// as errors even though the window still opens. On a Mac those paths are unused.
+if (process.platform === "linux") {
+  app.commandLine.appendSwitch("log-level", "3");
+  app.disableHardwareAcceleration();
+}
+
 const allowPerform = createLimiter(8, 2000);
 let windowRef: BrowserWindow | null = null;
 
